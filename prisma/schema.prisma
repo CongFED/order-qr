@@ -1,0 +1,40 @@
+// This is your Prisma schema file
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+datasource db {
+  provider = "sqlite"
+  url      = env("file:./dev.db")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model MenuItem {
+  id          Int     @id @default(autoincrement())
+  category    String
+  name        String
+  price       Float
+  description String?
+  image       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([category])
+}
+
+model Order {
+  id            Int     @id @default(autoincrement())
+  tableNumber   Int
+  customerName  String
+  items         String  // JSON string: [{ name, price, quantity }]
+  status        String  @default("NEW") // NEW, PREPARING, DONE
+  totalAmount   Float
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  staffCalls    Int     @default(0) // Track how many times staff was called
+
+  @@index([tableNumber])
+  @@index([status])
+  @@index([createdAt])
+}
