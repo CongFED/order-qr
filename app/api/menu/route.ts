@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/db'
 import { NextResponse } from 'next/server'
+export const runtime = "nodejs";
 
 export const revalidate = 3600 // Cache for 1 hour
 
